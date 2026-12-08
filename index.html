@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baby Driz’s Registry</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#fcf6f9;--surface:#fff;--ink:#4a1f33;--muted:#7a5566;--line:#f0dbe6;--accent:#EA9AB2;--accent-ink:#3d1526;--sage:#2b6770;--sage-bg:#B3DEE2;--hero:#EFCFE3;--hero-ink:#4a1f33;--pill:rgba(255,255,255,.55);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1f1419;--surface:#2b1d25;--ink:#fbeef4;--muted:#c9a8b8;--line:#402a36;--accent:#EA9AB2;--accent-ink:#3d1526;--sage:#B3DEE2;--sage-bg:#25383b;--hero:#3d2230;--hero-ink:#fdf0f6;--pill:rgba(255,255,255,.12);}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1f1419;--surface:#2b1d25;--ink:#fbeef4;--muted:#c9a8b8;--line:#402a36;--accent:#EA9AB2;--accent-ink:#3d1526;--sage:#B3DEE2;--sage-bg:#25383b;--hero:#3d2230;--hero-ink:#fdf0f6;--pill:rgba(255,255,255,.12);}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,serif;margin:0;line-height:1.1}
+.hero{background:linear-gradient(135deg,var(--hero),color-mix(in srgb,var(--hero) 55%,#EA9AB2) 60%,color-mix(in srgb,var(--hero) 45%,#B3DEE2));color:var(--hero-ink);padding:64px 24px 56px}
+.wrap{max-width:960px;margin:0 auto}
+.hero h1{font-size:clamp(2.6rem,9vw,5.2rem);font-weight:800;letter-spacing:-.02em}
+.hero p{max-width:34em;margin:18px 0 0;color:var(--hero-ink);opacity:.85;font-size:1.1rem}
+.meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.pill{background:var(--pill);border-radius:999px;padding:8px 16px;font-weight:500}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ghost{background:transparent;color:inherit;border:1px solid currentColor;border-radius:999px;padding:8px 16px}
+.edit{display:none;margin-top:24px;gap:12px;flex-wrap:wrap}
+.edit.on{display:flex}
+.edit label{display:flex;flex-direction:column;font-size:.9rem;gap:4px;color:var(--hero-ink)}
+.edit input{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid #4a5b68;background:#fff;color:#1f2d3a;min-width:200px}
+.progress{padding:28px 24px 8px}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#E27396,#B3DEE2);transition:width .4s}
+.progress p{margin:0;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:20px 24px 8px}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 16px;border-radius:999px}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;padding:16px 24px 56px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:1.25rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.9rem}
+.tag{background:var(--accent);color:var(--accent-ink);font-weight:600;border-radius:6px;padding:2px 8px;font-size:.8rem}
+.reserve{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:11px 14px;font-weight:600}
+.reserve[disabled]{background:var(--sage-bg);color:var(--sage);cursor:default}
+.undo{background:none;border:0;color:var(--muted);text-decoration:underline;padding:0;font-size:.85rem;align-self:start}
+footer{padding:0 24px 48px;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.picks{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 24px 0}
+.picks h2{font-size:1.3rem;margin-bottom:8px}.picks ul{margin:8px 0;padding-left:20px;color:var(--muted)}
+.picks input{font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:6px 8px 6px 0}
+.picks .reserve{margin-right:8px}
+.link{font-size:.9rem;color:var(--sage);font-weight:600}
+.chosen{background:var(--sage-bg)!important;color:var(--sage)!important}
+.kicker{display:block;font-size:.45em;font-weight:600;letter-spacing:.02em;margin-bottom:.3em}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1 id="title"></h1>
+<p>We’re getting ready for our new arrival. If you’d like to help, pick the items you’d like to give and send us your list.</p>
+<div class="meta"><span class="pill" id="due"></span></div>
+</div></header>
+<main class="wrap">
+<section class="picks" aria-live="polite">
+<h2>Your picks</h2>
+<p id="empty" style="margin:0;color:var(--muted)">Tap “I’ll give this” on any item to add it here.</p>
+<ul id="list"></ul>
+<div id="send" style="display:none">
+<input id="gName" placeholder="Your name" maxlength="60" aria-label="Your name">
+<a class="reserve" id="mail" style="display:none;text-decoration:none;display:none">Send by email</a>
+<button class="reserve" id="copy">Copy my list</button>
+<span id="copied" class="who" role="status"></span>
+</div>
+</section>
+<nav class="tabs" id="tabs" aria-label="Categories"></nav>
+<section class="grid" id="grid"></section>
+</main>
+<footer class="wrap" style="padding-top:0">Picks are saved on your device only. Send your list to the family so they can keep track.</footer>
+<script>
+// ===== Edit these three lines, then re-upload the file =====
+var FAMILY_NAME="Driz";          // shows in the heading as Baby Driz
+var DUE_DATE="2027-04-02";                 // e.g. "2027-03-15", or leave empty
+var OWNER_EMAIL="";                // your email so guests can send picks to you
+// ===========================================================
+var ITEMS=[
+["Apparel", "Long sleeve tie-side top set (0-3 mos)", "", 6, 0, ""],
+["Apparel", "Long sleeve tie-side top set (4-6 mos)", "", 6, 0, ""],
+["Apparel", "Short sleeve tie-side top set (0-3 mos)", "", 6, 0, ""],
+["Apparel", "Sleeveless tie-side top set (4-6 mos)", "", 6, 0, ""],
+["Apparel", "Frogsuit (0-3 mos)", "", 6, 0, ""],
+["Apparel", "Frogsuit (4-6 mos)", "", 6, 0, ""],
+["Apparel", "Muslin cloth", "", 10, 0, ""],
+["Apparel", "Burp cloth", "", 10, 0, ""],
+["Apparel", "Bib", "", 10, 0, ""],
+["Apparel", "Cute OOTDs (0-3 mos)", "", 0, 0, ""],
+["Apparel", "Cute OOTDs (4-6 mos)", "", 0, 0, ""],
+["Apparel", "Swaddle blanket", "", 6, 0, ""],
+["Nursery", "Baby crib bedding set", "", 5, 0, ""],
+["Nursery", "Baby monitor", "", 1, 0, ""],
+["Nursery", "Crib bumper", "", 0, 0, ""],
+["Nursery", "Baby lounger", "", 1, 0, ""],
+["Feeding", "MomCozy Breast pump M6 double", "", 1, 0, ""],
+["Feeding", "MomCozy Baby bottle brush set", "", 1, 0, ""],
+["Feeding", "MomCozy Breast milk storage bags", "", 1, 0, ""],
+["Feeding", "MomCozy bottle warmer 9-in-1 baby warmer", "", 1, 0, ""],
+["Feeding", "Baby bottles (Philips Avent natural release)", "", 1, 0, ""],
+["Feeding", "Bottle dishwashing soap", "", 1, 0, ""],
+["Feeding", "Philips Avent Steam sterilizer", "", 1, 0, ""],
+["Feeding", "Breastfeeding cover", "", 1, 0, ""],
+["Bath and grooming", "Baby bath tub with stand", "", 1, 0, ""],
+["Bath and grooming", "Baby grooming set", "", 1, 0, ""],
+["Bath and grooming", "MomCozy Baby electric nail file", "", 1, 0, ""],
+["Toiletries", "Hooded baby bath towel (Swaddies)", "", 0, 0, ""],
+["Toiletries", "Diapers Newborn (Millie Moon luxury tape 108s)", "", 0, 0, ""],
+["Toiletries", "Diapers Small (Millie Moon luxury tape 96s)", "", 0, 0, ""],
+["Toiletries", "Diapers Medium (Millie Moon luxury tape)", "", 0, 0, ""],
+["Toiletries", "Cotton balls", "", 0, 0, ""],
+["Toiletries", "Cotton buds", "", 0, 0, ""],
+["Toiletries", "Wet wipes", "", 0, 0, ""],
+["Toiletries", "Dry wipes", "", 0, 0, ""],
+["Toiletries", "Rubber diaper changing mat", "", 1, 0, ""],
+["Mustela", "Mustela Soothing Moisturizing Cream 40ml", "", 1, 0, "https://ph.shp.ee/gnQmvE9B"],
+["Mustela", "Mustela Soothing Moisturizing Body Lotion 200ml", "", 1, 0, "https://ph.shp.ee/UXeqgKww"],
+["Mustela", "Mustela Soothing Cleansing Gel 300ml", "", 1, 0, "https://ph.shp.ee/a8r6BnS8"],
+["Mustela", "Mustela No Rinse Soothing Cleansing Water 300ml", "", 1, 0, "https://ph.shp.ee/PicExKys"],
+["Mustela", "Mustela Vitamin Barrier Cream 123 100ml", "", 1, 0, "https://ph.shp.ee/mwmcQaWZ"],
+["Mustela", "Mustela Cicastela Moisture Recovery Cream 40ml", "", 1, 0, "https://ph.shp.ee/TYh7sKNC"],
+["Travel", "Baby stroller", "", 1, 0, ""],
+["Travel", "Car seat", "", 1, 0, ""],
+["Travel", "Baby carrier", "", 1, 0, ""],
+["Travel", "Baby carrier wrap", "", 1, 0, ""],
+["Travel", "Changing pad", "", 1, 0, "https://ph.shp.ee/orj56eNi"],
+["Others", "Baby bag", "", 1, 0, "https://babyhub.com.ph/products/fitpac-puff-series-diaper-caddy?variant=47234127986932"],
+["Others", "Foldable wash basin (Gulicola)", "", 1, 0, ""],
+["Others", "Trolley cart", "", 1, 0, ""],
+["Others", "Nasal aspirator", "", 1, 0, ""],
+["Others", "Baby laundry detergent (Cycles, Breeze Baby)", "", 6, 0, ""],
+["Others", "Laundry basket", "", 1, 0, ""],
+["Others", "Baby drawer", "", 1, 0, ""],
+["Mom essentials", "Lansinoh Breast therapy packs", "", 1, 0, "https://ph.shp.ee/97ahuv57"],
+["Mom essentials", "Lansinoh Nipple cream", "", 3, 0, "https://ph.shp.ee/dnR8xb1q"],
+["Mom essentials", "Lansinoh Cold and Warm birth relief pad", "", 1, 0, "https://ph.shp.ee/zJxn5KDP"],
+["Mom essentials", "Lansinoh Herbal postpartum spray", "", 1, 0, "https://www.edamama.ph/shop/product/lansinoh-organic-postbirth-soothing-relief-spray-1794290443700?sku=EDA-26111230&srsltid=AY6E960jsP81xU5bSlmtjwYNqfXkDTTvTFMy5Yq7D0G7GhJSkvR7gncu"],
+["Mom essentials", "Breast pads", "", 1, 0, ""]
+];
+var KEY="babyRegistryGuest.v1",S={picks:[],name:"",cat:"All"};
+try{var raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function setTitle(n){var h=document.getElementById("title");h.textContent="";var k=document.createElement("span");k.className="kicker";k.textContent="Our Little Princess";h.appendChild(k);h.appendChild(document.createTextNode("Baby "+n+" is on the way"))}
+setTitle(FAMILY_NAME);
+document.getElementById("due").textContent=DUE_DATE?"Due "+new Date(DUE_DATE+"T00:00:00").toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}):"Due date: to be announced";
+var cats=["All"];ITEMS.forEach(function(i){if(cats.indexOf(i[0])<0)cats.push(i[0])});
+function text(){return "Hi! "+(S.name?"This is "+S.name+". ":"")+"I’d love to give these from your baby registry:\n\n"+S.picks.map(function(i){return "- "+ITEMS[i][1]}).join("\n")}
+function render(){
+ var tabs=document.getElementById("tabs");tabs.textContent="";
+ cats.forEach(function(c){var b=el("button",null,c);b.setAttribute("aria-pressed",String(S.cat===c));b.onclick=function(){S.cat=c;save();render()};tabs.appendChild(b)});
+ var grid=document.getElementById("grid");grid.textContent="";
+ ITEMS.forEach(function(it,i){
+  if(S.cat!=="All"&&S.cat!==it[0])return;
+  var on=S.picks.indexOf(i)>=0,c=el("article","card");
+  c.appendChild(el("h3",null,it[1]));c.appendChild(el("p",null,it[2]));
+  c.appendChild(el("div","row",it[3]>0?(it[3]>1?"The family could use about "+it[3]:"Needed: 1"):"Any amount welcome"));if(it[5]&&/^https?:\/\//.test(it[5])){var lk=el("a","link","View product");lk.href=it[5];lk.target="_blank";lk.rel="noopener noreferrer";c.appendChild(lk)};
+  var b=el("button","reserve"+(on?" chosen":""),on?"✓ On my list (tap to remove)":"I’ll give this");
+  b.onclick=function(){var k=S.picks.indexOf(i);if(k>=0)S.picks.splice(k,1);else S.picks.push(i);save();render()};
+  c.appendChild(b);grid.appendChild(c)});
+ var list=document.getElementById("list");list.textContent="";
+ S.picks.forEach(function(i){list.appendChild(el("li",null,ITEMS[i][1]))});
+ document.getElementById("empty").style.display=S.picks.length?"none":"";
+ document.getElementById("send").style.display=S.picks.length?"block":"none";
+ var m=document.getElementById("mail");
+ if(OWNER_EMAIL){m.style.display="inline-block";m.href="mailto:"+OWNER_EMAIL+"?subject="+encodeURIComponent("Baby registry picks")+"&body="+encodeURIComponent(text())}
+}
+var g=document.getElementById("gName");g.value=S.name;
+g.oninput=function(){S.name=g.value;save();render()};
+document.getElementById("copy").onclick=function(){
+ var done=function(ok){document.getElementById("copied").textContent=ok?"Copied! Paste it into a message to the family.":"Couldn’t copy. Select the list above and copy it."};
+ try{navigator.clipboard.writeText(text()).then(function(){done(true)},function(){done(false)})}catch(e){done(false)}};
+render();
+</script>
+</body>
+</html>
