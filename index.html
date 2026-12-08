@@ -68,6 +68,7 @@ footer{padding:0 24px 48px;color:var(--muted);font-size:.9rem}
 <ul id="list"></ul>
 <div id="send" style="display:none">
 <input id="gName" placeholder="Your name" maxlength="60" aria-label="Your name">
+<a class="reserve" id="formBtn" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-block">Send my picks</a>
 <a class="reserve" id="mail" style="display:none;text-decoration:none;display:none">Send by email</a>
 <button class="reserve" id="copy">Copy my list</button>
 <span id="copied" class="who" role="status"></span>
@@ -76,12 +77,14 @@ footer{padding:0 24px 48px;color:var(--muted);font-size:.9rem}
 <nav class="tabs" id="tabs" aria-label="Categories"></nav>
 <section class="grid" id="grid"></section>
 </main>
-<footer class="wrap" style="padding-top:0">Picks are saved on your device only. Send your list to the family so they can keep track.</footer>
+<footer class="wrap" style="padding-top:0">Picks are saved on your device only. Tap “Send my picks” to tell the family what you’re giving.</footer>
 <script>
 // ===== Edit these three lines, then re-upload the file =====
 var FAMILY_NAME="Driz";          // shows in the heading as Baby Driz
 var DUE_DATE="2027-04-02";                 // e.g. "2027-03-15", or leave empty
-var OWNER_EMAIL="krzmrrbs08@gmail.com";                // your email so guests can send picks to you
+var FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSdZtB8mncB8Y6D8TfubRY3hsqD7tGgf0PAiF-fhRC-sVoKqCg/viewform?usp=pp_url";
+var FORM_NAME_ENTRY="entry.77090476", FORM_ITEMS_ENTRY="entry.1598138644";
+var OWNER_EMAIL="";                // your email so guests can send picks to you
 // ===========================================================
 var ITEMS=[
 ["Apparel", "Long sleeve tie-side top set (0-3 mos)", "", 6, 0, ""],
@@ -169,6 +172,7 @@ function render(){
  S.picks.forEach(function(i){list.appendChild(el("li",null,ITEMS[i][1]))});
  document.getElementById("empty").style.display=S.picks.length?"none":"";
  document.getElementById("send").style.display=S.picks.length?"block":"none";
+ document.getElementById("formBtn").href=FORM_URL+"&"+FORM_NAME_ENTRY+"="+encodeURIComponent(S.name||"")+"&"+FORM_ITEMS_ENTRY+"="+encodeURIComponent(S.picks.map(function(i){return "- "+ITEMS[i][1]}).join("\n"));
  var m=document.getElementById("mail");
  if(OWNER_EMAIL){m.style.display="inline-block";m.href="mailto:"+OWNER_EMAIL+"?subject="+encodeURIComponent("Baby registry picks")+"&body="+encodeURIComponent(text())}
 }
