@@ -131,12 +131,12 @@ var ITEMS=[
 ["Toiletries", "Wet wipes", "", 0, 0, ""],
 ["Toiletries", "Dry wipes", "", 0, 0, ""],
 ["Toiletries", "Rubber diaper changing mat", "", 1, 0, ""],
-["Mustela", "Mustela Soothing Moisturizing Cream 40ml", "", 1, 0, "https://ph.shp.ee/gnQmvE9B"],
-["Mustela", "Mustela Soothing Moisturizing Body Lotion 200ml", "", 1, 0, "https://ph.shp.ee/UXeqgKww"],
-["Mustela", "Mustela Soothing Cleansing Gel 300ml", "", 1, 0, "https://ph.shp.ee/a8r6BnS8"],
-["Mustela", "Mustela No Rinse Soothing Cleansing Water 300ml", "", 1, 0, "https://ph.shp.ee/PicExKys"],
-["Mustela", "Mustela Vitamin Barrier Cream 123 100ml", "", 1, 0, "https://ph.shp.ee/mwmcQaWZ"],
-["Mustela", "Mustela Cicastela Moisture Recovery Cream 40ml", "", 1, 0, "https://ph.shp.ee/TYh7sKNC"],
+["Mustela", "Mustela Soothing Moisturizing Cream 40ml", "", 0, 0, "https://ph.shp.ee/gnQmvE9B"],
+["Mustela", "Mustela Soothing Moisturizing Body Lotion 200ml", "", 0, 0, "https://ph.shp.ee/UXeqgKww"],
+["Mustela", "Mustela Soothing Cleansing Gel 300ml", "", 0, 0, "https://ph.shp.ee/a8r6BnS8"],
+["Mustela", "Mustela No Rinse Soothing Cleansing Water 300ml", "", 0, 0, "https://ph.shp.ee/PicExKys"],
+["Mustela", "Mustela Vitamin Barrier Cream 123 100ml", "", 0, 0, "https://ph.shp.ee/mwmcQaWZ"],
+["Mustela", "Mustela Cicastela Moisture Recovery Cream 40ml", "", 0, 0, "https://ph.shp.ee/TYh7sKNC"],
 ["Travel", "Baby stroller", "", 1, 0, ""],
 ["Travel", "Car seat", "", 1, 0, ""],
 ["Travel", "Baby carrier", "", 1, 0, ""],
@@ -146,7 +146,7 @@ var ITEMS=[
 ["Others", "Foldable wash basin (Gulicola)", "", 1, 0, ""],
 ["Others", "Trolley cart", "", 1, 0, ""],
 ["Others", "Nasal aspirator", "", 1, 0, ""],
-["Others", "Baby laundry detergent (Cycles, Breeze Baby)", "", 6, 0, ""],
+["Others", "Baby laundry detergent (Cycles, Breeze Baby)", "", 0, 0, ""],
 ["Others", "Laundry basket", "", 1, 0, ""],
 ["Others", "Baby drawer", "", 1, 0, ""],
 ["Mom essentials", "Lansinoh Breast therapy packs", "", 1, 0, "https://ph.shp.ee/97ahuv57"],
@@ -175,7 +175,7 @@ function render(){
   if(S.cat!=="All"&&S.cat!==it[0])return;
   var on=S.picks.indexOf(i)>=0,c=el("article","card");
   c.appendChild(el("h3",null,it[1]));c.appendChild(el("p",null,it[2]));
-  c.appendChild(el("div","row",it[3]>0?(it[3]>1?"The family could use about "+it[3]:"Needed: 1"):"Any amount welcome"));if(it[5]&&/^https?:\/\//.test(it[5])){var lk=el("a","link","View product");lk.href=it[5];lk.target="_blank";lk.rel="noopener noreferrer";c.appendChild(lk)};
+  c.appendChild(el("div","row",it[3]>0?(it[3]>1?"The family could use about "+it[3]:"Needed: 1"):"Any amount is welcome"));if(it[5]&&/^https?:\/\//.test(it[5])){var lk=el("a","link","View product");lk.href=it[5];lk.target="_blank";lk.rel="noopener noreferrer";c.appendChild(lk)};
   var gv=GIVEN[it[1]],full=isFull(i);
   if(full){c.classList.add("done");c.insertBefore(el("span","tag","Already given ✓"),c.firstChild)}else if(typeof gv==="number"&&gv>0){c.appendChild(el("div","row",gv+" already given"+(it[3]>0?" · still needed: "+Math.max(0,it[3]-gv):"")))}
   var b=el("button","reserve"+(on&&!full?" chosen":""),full?"Already given":(on?"✓ On my list (tap to remove)":"I’ll give this"));
